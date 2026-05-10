@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paris — your friends' guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+<style>
+:root{
+  --font-sans:'Inter',system-ui,sans-serif;
+  --font-serif:'Playfair Display',Georgia,serif;
+
+  --color-text-primary:#1c1917;
+  --color-text-secondary:#57534e;
+  --color-text-tertiary:#a8a29e;
+  --color-text-success:#15803d;
+  --color-text-warning:#92400e;
+  --color-text-danger:#b91c1c;
+  --color-text-info:#1d4ed8;
+
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f5f4f2;
+  --color-background-success:#f0fdf4;
+  --color-background-warning:#fffbeb;
+  --color-background-danger:#fef2f2;
+  --color-background-info:#eff6ff;
+
+  --color-border-secondary:#d6d3d1;
+  --color-border-tertiary:#e7e5e4;
+  --color-border-warning:#fcd34d;
+
+  --border-radius-lg:10px;
+  --border-radius-md:6px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:#f9f7f4;min-height:100vh;padding:2rem 1rem}
+.page{max-width:720px;margin:0 auto}
+
+.hero{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:flex-end}
+.hero-left{}
+.hero-eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:6px}
+.hero-title{font-size:28px;font-weight:500;color:var(--color-text-primary);line-height:1.1;font-family:var(--font-serif)}
+.hero-title span{color:var(--color-text-secondary);font-style:italic}
+.hero-stats{display:flex;gap:16px;flex-shrink:0}
+.stat{text-align:right}
+.stat-num{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.stat-label{font-size:11px;color:var(--color-text-tertiary)}
+
+.tabs{display:flex;gap:0;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.25rem;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 16px;font-size:13px;font-weight:500;color:var(--color-text-secondary);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;font-family:var(--font-sans)}
+.tab.on{color:var(--color-text-primary);border-bottom-color:var(--color-text-primary)}
+
+.panel{display:none}.panel.on{display:block}
+
+.cat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--color-text-tertiary);font-weight:500;margin:1.5rem 0 0.75rem}
+.cat-label:first-child{margin-top:0}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.125rem;margin-bottom:10px}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.card-emoji{font-size:22px;flex-shrink:0;margin-top:1px}
+.card-titles{}
+.card-name{font-size:15px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.card-meta{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+.card-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-top:10px}
+.card-footer{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-secondary)}
+.tag.price{background:var(--color-background-success);color:var(--color-text-success);border-color:transparent}
+.tag.time{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:transparent}
+.tag.gem{background:var(--color-background-warning);color:var(--color-text-warning);border-color:transparent}
+.tag.warn{background:var(--color-background-danger);color:var(--color-text-danger);border-color:transparent}
+.tag.info{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent}
+.tag.choice{background:#f5f3ff;color:#5b21b6;border-color:transparent}
+
+.map-link{font-size:12px;color:var(--color-text-info);text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.map-link i{font-size:14px}
+
+.notice{border-left:2px solid var(--color-border-warning);border-radius:0;padding:10px 12px;margin-bottom:10px;background:var(--color-background-warning)}
+.notice-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-text-warning);margin-bottom:3px}
+.notice-body{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.mini{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.mini-label{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.mini-val{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.mini-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1.25rem 0}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h2 class="sr-only">Paris travel guide — sights, food, shopping, and practical tips</h2>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Your friends' guide to</div>
+    <div class="hero-title">Paris <span>— bon voyage</span></div>
+  </div>
+  <div class="hero-stats">
+  <div class="stat"><div class="stat-num">4h</div><div class="stat-label">from Düsseldorf</div></div>
+    <div class="stat"><div class="stat-num">€</div><div class="stat-label">Eurozone</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="go('sights',this)"><i class="ti ti-building-arch" aria-hidden="true"></i> Sights</button>
+  <button class="tab" onclick="go('museums',this)"><i class="ti ti-books" aria-hidden="true"></i> Museums</button>
+  <button class="tab" onclick="go('eat',this)"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i> Eat &amp; Drink</button>
+  <button class="tab" onclick="go('shop',this)"><i class="ti ti-shopping-bag" aria-hidden="true"></i> Shop</button>
+  <button class="tab" onclick="go('tips',this)"><i class="ti ti-info-circle" aria-hidden="true"></i> Practical Tips</button>
+</div>
+
+<!-- SIGHTS -->
+<div class="panel on" id="p-sights">
+
+  <div class="notice">
+    <div class="notice-title">Book ahead</div>
+    <div class="notice-body">As Paris gets crowded (especially in summer), pre-book tickets online for sights you definitely want to see. Without pre-booking, queues for ticketing can get up to 2–3 hours long.</div>
+  </div>
+
+  <div class="cat-label">ICONIC - MUST SEES</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🗼</div>
+      <div class="card-titles">
+        <div class="card-name">Eiffel Tower</div>
+        <div class="card-meta">Champ de Mars, 7th · Open daily 9am–12:45am</div>
+      </div>
+    </div>
+  <div class="card-desc">The icon of Paris, visible from anywhere in the city. My favourite angles to admire it: Champ-de-Mars - where you can also have a picnic, from a river cruise on the Seine, and further from the Pl. du Trocadéro. In summer, the lights turn on from 9pm - don't miss the 5-minute sparkle shows at 10pm and 11pm! If you would like to ascend the tower, take the stairs for a good workout while enjoying the views from the tallest structure in Paris!</div>
+    <div class="card-footer">
+      <span class="tag price">Summit €29.40 · 2nd floor €18.80 · Stairs to 2nd €11.80</span>
+      <span class="tag time">Allow 2–3h</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Eiffel+Tower+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">⛪</div>
+      <div class="card-titles">
+        <div class="card-name">Sacré-Cœur &amp; Montmartre</div>
+        <div class="card-meta">18th · Basilica free · Neighbourhood: wander freely</div>
+      </div>
+    </div>
+    <div class="card-desc">Beautiful neighbourhood housing the Sacré-Cœur. Slightly hilly walk up or take the funicular up (a standard metro ticket works) to the basilica - sitting on the steps in front of the Basilica is one of my favourite things to do overseeing the Parisian skyline. Then spend time wandering the streets below — Rue Lepic, Place du Tertre with its live painters, and the old vineyard on Rue des Saules. You can also catch the little train of Montmartre, tickets are about €12. Don't miss the house of Dalida, and Montmartre's two  windmills known as the ‘Moulins de la Galette’. After that, return to the city with a walk through Pigalle, walking back down through Pigalle, a vibrant and creative neighbourhood.</div>
+    <div class="card-footer">
+      <span class="tag price">Basilica free · Dome €8 · Funicular = metro ticket</span>
+      <span class="tag time">Half-day to explore properly</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Sacre+Coeur+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🎭</div>
+      <div class="card-titles">
+        <div class="card-name">Moulin Rouge (Pigalle)</div>
+        <div class="card-meta">18th · Shows start around 9pm · By reservation</div>
+      </div>
+    </div>
+    <div class="card-desc">Immerse yourself in the full Paris cabaret experience with a show at the Moulin Rogue. It is expensive, but it is the best for production quality and history. If you have time before the show, drop by the rooftop bar (Bar À Bulles), where you can get close to the iconic windmill while sipping cocktails on a lovely terrace.</div>
+    <div class="card-footer">
+      <span class="tag price">Tickets from €120</span>
+      <span class="tag time">Evening show (9pm or 11pm)</span>
+      <span class="tag info">Reserve online early</span>
+      <a class="map-link" href="https://maps.google.com/?q=Moulin+Rouge+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏰</div>
+      <div class="card-titles">
+        <div class="card-name">Notre-Dame de Paris</div>
+        <div class="card-meta">Île de la Cité, 4th · Reopened December 2024</div>
+      </div>
+    </div>
+    <div class="card-desc">After the 2019 fire, the cathedral is fully restored and remains free to enter, but you'll need a timed entry slot, so I'd book through their official site before you go. Even if you don't go inside, the exterior from the riverside is absolutely worth a walk past on its own. Look for the brass star in the square in front — it marks the exact geographic centre of France.</div>
+    <div class="card-footer">
+      <span class="tag price">Free entry · Towers €13</span>
+      <span class="tag info">Book timed slot in advance</span>
+      <a class="map-link" href="https://maps.google.com/?q=Notre+Dame+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏺</div>
+      <div class="card-titles">
+        <div class="card-name">Palais Royal</div>
+        <div class="card-meta">1st · Free · Always open</div>
+      </div>
+    </div>
+    <div class="card-desc">Right next to the Louvre, this was a former French royal palace, and the arcaded galleries feel like a hidden world with independent bookshops, art galleries, and restaurants tucked underneath. It's also the Instagram spot with Buren's striking black and white striped columns, which are perfect for photos.</div>
+    <div class="card-footer">
+      <span class="tag price">Free</span>
+      <a class="map-link" href="https://maps.google.com/?q=Palais+Royal+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">⛵</div>
+      <div class="card-titles">
+        <div class="card-name">River cruise — Vedettes du Pont Neuf</div>
+        <div class="card-meta">1st · Île de la Cité · Daily departures</div>
+      </div>
+    </div>
+    <div class="card-desc">A sunset river cruise on the Seine is a must-do, and my pick is Vedettes du Pont Neuf — smaller boats than the big Bateaux Mouches, which means a more intimate ride and better views. It departs right from under the Pont Neuf and takes you past Notre-Dame, the Louvre, the Musée d'Orsay, and the Eiffel Tower. Go for the sunset departure, just as the lights come on along the banks.</div>
+    <div class="card-footer">
+      <span class="tag price">~€16pp</span>
+      <span class="tag time">1h cruise</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Vedettes+du+Pont+Neuf+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🌅</div>
+      <div class="card-titles">
+        <div class="card-name">Canal Saint-Martin</div>
+        <div class="card-meta">10th · Free · Best 7–9am</div>
+      </div>
+    </div>
+    <div class="card-desc">Iron footbridges, old lock gates, trees overhanging the water, and the famous bridge from Amelié. Grab a pastry from Du Pain et des Idées, walk along the canal and watch the city slowly wake up. You may like coming back in the evening too — the Canal Saint-Martin neighbourhood is the coolest in Paris for bars and restaurants after dark.</div>
+    <div class="card-footer">
+      <span class="tag price">Free</span>
+      <span class="tag gem">✦ morning magic</span>
+      <a class="map-link" href="https://maps.google.com/?q=Canal+Saint+Martin+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="cat-label">Day trips</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏛️</div>
+      <div class="card-titles">
+        <div class="card-name">Palace of Versailles</div>
+        <div class="card-meta">From Paris · 40–60 min by RER C</div>
+      </div>
+    </div>
+    <div class="card-desc">The Palace of Versailles is the most grand and opulent palace I have seen in Europe. The perfectly manicured gardens are a masterpiece. Don't miss the Hall of Mirrors, as well as the fountain music shows in the gardens.</div>
+    <div class="card-footer">
+      <span class="tag price">Rail ticket ~€7 one-way · Palace pass varies</span>
+      <span class="tag info">Book timed slots in high season</span>
+      <a class="map-link" href="https://maps.google.com/?q=Palace+of+Versailles+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🎢</div>
+      <div class="card-titles">
+        <div class="card-name">Disneyland Paris</div>
+        <div class="card-meta">From Paris · RER A + shuttle</div>
+      </div>
+    </div>
+    <div class="card-desc">Disneyland Paris can be fun with a big appetite and a lot of energy. I recommend planning a full day, going in late with evening shows, and using the official park app to manage wait times.</div>
+    <div class="card-footer">
+      <span class="tag price">Tickets start around €79+</span>
+      <span class="tag time">At least 8–10h recommended</span>
+      <a class="map-link" href="https://maps.google.com/?q=Disneyland+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍷</div>
+      <div class="card-titles">
+        <div class="card-name">Champagne day trip: Reims &amp; Épernay</div>
+        <div class="card-meta">Top for tastings · Vineyard tours included</div>
+      </div>
+    </div>
+    <div class="card-desc">For a proper Champagne day, I'd add Reims and Épernay Famous houses in the Champagne region include Moët &amp; Chandon, Veuve Clicquot, Perrier-Jouët, and Taittinger — most have guided cellar tastings, and you can pair one of those with a short vineyard tour for the full day experience.</div>
+    <div class="card-footer">
+      <span class="tag price">Day trip from ~€120–220</span>
+      <span class="tag info">Guided tastings + vineyard visits</span>
+      <a class="map-link" href="https://maps.google.com/?q=Reims+Epernay+Champagne+region+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- MUSEUMS -->
+<div class="panel" id="p-museums">
+
+  <div class="notice">
+    <div class="notice-title">Museum Pass</div>
+    <div class="notice-body">Paris is a city of museums — there are over 50 of them. If you love museums and plan to visit more than one or two, I'd recommend getting the Paris Museum Pass: €80 for 2 days, with skip-the-line entry to 50+ museums and monuments including the Louvre, Musée d'Orsay, Versailles, and more.</div>
+  </div>
+
+  <div class="cat-label">Museums</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏛</div>
+      <div class="card-titles">
+        <div class="card-name">The Louvre</div>
+        <div class="card-meta">1st · Closed Tuesdays · Opens 9am</div>
+      </div>
+    </div>
+    <div class="card-desc">The biggest museum in the world - it's impossible to see everything in one visit. The three must-sees are: Mona Lisa, Venus de Milo, and Winged Victory. I also highly recommend the sculpture courtyard (Cour Marly) and Ancient Persia section. Wednesday or Fridays are "late-night" openings, meaning the museum stays open until 9:45pm, which offers a less crowded experience.</div>
+    <div class="card-footer">
+      <span class="tag price">€22 · Free under 18 · Free 1st Sunday of month</span>
+      <span class="tag time">Half-day minimum</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Louvre+Museum+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🖼</div>
+      <div class="card-titles">
+        <div class="card-name">Musée d'Orsay</div>
+        <div class="card-meta">7th · Closed Mondays · Tue–Sun 9:30am–6pm</div>
+      </div>
+    </div>
+    <div class="card-desc">This museum has the world's best Impressionist collection (Monet, Renoir, Degas, Cézanne, Van Gogh) housed in a converted 1900 railway station. The building itself is stunning. It's less overwhelming than the Louvre, and a must-visit if you like Van Gogh as it houses over 20 of his works including Starry Night. The perfect photo spot is the 5th-floor giant glass clock for a silhouette photo with the Paris skyline.</div>
+    <div class="card-footer">
+      <span class="tag price">€16 · Free 1st Sunday of month</span>
+      <span class="tag time">2–3h</span>
+      <a class="map-link" href="https://maps.google.com/?q=Musee+d+Orsay+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🕍</div>
+      <div class="card-titles">
+        <div class="card-name">Sainte-Chapelle</div>
+        <div class="card-meta">1st · Daily 9am–7pm · Often missed</div>
+      </div>
+    </div>
+    <div class="card-desc">Breathtaking interior — 15 floor-to-ceiling stained glass windows from 1248, covering the entire upper chapel wall. I'd go on a sunny morning when the light floods through. You may like combining it with the Conciergerie right next door — both together make a great morning. Sainte-Chapelle also sometimes hosts beautiful classical concerts.</div>
+    <div class="card-footer">
+      <span class="tag price">€13 · Combined with Conciergerie €18</span>
+      <a class="map-link" href="https://maps.google.com/?q=Sainte+Chapelle+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🌸</div>
+      <div class="card-titles">
+        <div class="card-name">Musée de l'Orangerie</div>
+        <div class="card-meta">1st · Closed Tuesdays · Tuileries Gardens</div>
+      </div>
+    </div>
+    <div class="card-desc">A small museum dedicated to Impressionism, best known for Monet's enormous Water Lilies murals displayed in two oval rooms designed by the artist himself. It feels almost meditative. Totally manageable in 1.5–2 hours. I'd pair it with a walk through the Tuileries Garden after.</div>
+    <div class="card-footer">
+      <span class="tag price">€12.50 · Free 1st Sunday of month</span>
+      <span class="tag time">1.5–2h</span>
+      <a class="map-link" href="https://maps.google.com/?q=Musee+de+l+Orangerie+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">⚙️</div>
+      <div class="card-titles">
+        <div class="card-name">Musée des Arts et Métiers</div>
+        <div class="card-meta">3rd · Closed Mondays · Science &amp; industry</div>
+      </div>
+    </div>
+    <div class="card-desc">For anyone curious about science, invention, and engineering. Housed in a former priory, it covers three centuries of technological innovation — early flying machines, automata, Foucault's original pendulum, and Lavoisier's chemistry lab.</div>
+    <div class="card-footer">
+      <span class="tag price">€12 </span>
+      <span class="tag time">2h</span>
+      <a class="map-link" href="https://maps.google.com/?q=Musee+des+Arts+et+Metiers+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🗿</div>
+      <div class="card-titles">
+        <div class="card-name">Musée Rodin</div>
+        <div class="card-meta">7th · Closed Mondays · With sculpture garden</div>
+      </div>
+    </div>
+    <div class="card-desc">Rodin's sculptures displayed inside a beautiful 18th-century mansion and across a large garden. You can see The Thinker, The Kiss, and The Gates of Hell all in one visit. The garden alone is worth the entry price on a sunny day. Far less crowded than the big museums and the setting makes the work feel alive in a way that a traditional gallery rarely achieves.</div>
+    <div class="card-footer">
+      <span class="tag price">€14 · Garden only €4 · Free 1st Sunday of month</span>
+      <span class="tag time">1.5–2h</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Musee+Rodin+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏛️</div>
+      <div class="card-titles">
+        <div class="card-name">Petit Palais</div>
+        <div class="card-meta">8th · Closed Mondays · Free permanent collection</div>
+      </div>
+    </div>
+    <div class="card-desc">The permanent collection — paintings, sculpture, and decorative arts from antiquity to the early 20th century — is completely free, and the building itself is one of Paris's most beautiful, built for the 1900 World's Fair. The interior garden courtyard with its café is a lovely spot for a quiet break.</div>
+    <div class="card-footer">
+      <span class="tag price">Permanent collection free · Temporary shows vary</span>
+      <span class="tag time">1–2h</span>
+      <span class="tag gem">✦ free and underrated</span>
+      <a class="map-link" href="https://maps.google.com/?q=Petit+Palais+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- EAT -->
+<div class="panel" id="p-eat">
+
+  <div class="notice">
+    <div class="notice-title">Bon appetit</div>
+    <div class="notice-body">Look out for the "Plat du Jour", which is a featured main of the day and often cheaper than the regular mains. Must-eats in Paris are soupe à l’oignon (French onion soup), escargots, salade de chèvre chaud, confit de canard, beef bourguignon, steak frites.</div>
+  </div>
+
+  <div class="cat-label">Breakfast &amp; coffee</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🥐</div>
+      <div class="card-titles">
+        <div class="card-name">Top croissants &amp; baguette picks in Paris</div>
+        <div class="card-meta">My warm-up list for bakery heaven</div>
+      </div>
+    </div>
+      <div class="card-desc">Fun fact: an authentic French butter croissant must contain at least 82% fat butter and get its crescent shape from laminated dough folded dozens of times. Here are my favourite bakeries and what to get at each:<br>• <strong>Du Pain et des Idées</strong> — croissants and pistachio escargot pastries.<br>• <strong>Boulangerie Poilâne</strong> — sourdough bread.<br>• <strong>Stohrer</strong> — oldest bakery in Paris, famous for baba au Rhum.<br>• <strong>La Maison d'Isabelle</strong> — award winning croissants.<br>• <strong>Boulangerie Utopie</strong> — incredible baguettes.<br>• <strong>Carton Paris</strong> — award winning croissants and beautiful cakes, close to Gare du Nord so I often pick up my last croissant here before leaving Paris.</div>
+    <div class="card-footer">
+      <span class="tag price">Croissant ~€1.5–4 · Baguette ~€1.2–3</span>
+      <span class="tag gem">✦ Paris bakery list</span>
+      <a class="map-link" href="https://maps.google.com/?q=Du+Pain+et+des+Idees+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍰</div>
+      <div class="card-titles">
+        <div class="card-name">Cédric Grolet</div>
+        <div class="card-meta">Multiple locations · Afternoon tea at Le Meurice</div>
+      </div>
+    </div>
+    <div class="card-desc">Cédric Grolet is a French pastry chef known for his reinterpretation of traditional French desserts. Some think his creations are overrated, but I like them - I'd recommend just popping into one of his standalone boutiques to pick up one or two pastries as a treat.</div>
+    <div class="card-footer">
+      <span class="tag price">Pastry from ~€8</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Cedric+Grolet+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍬</div>
+      <div class="card-titles">
+        <div class="card-name">Macarons: Ladurée &amp; Pierre Hermé</div>
+        <div class="card-meta">Paris</div>
+      </div>
+    </div>
+    <div class="card-desc">Two big macaron houses in Paris: Ladurée leans classic and elegant, while Pierre Hermé comes up with more bold and experimental flavours. From Ladurée : I like the Marie-Antoinette flavor, and from Pierre Hermé I like the Ispahan, olive oil, pistachio, and rose.</div>
+    <div class="card-footer">
+    </div>
+  </div>
+
+  <div class="cat-label">Brunch</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🥞</div>
+      <div class="card-titles">
+        <div class="card-name">Brunch roundup</div>
+        <div class="card-meta">Paris · Brunch picks</div>
+      </div>
+    </div>
+    <div class="card-desc">My go-to brunch spots in Paris:<br>• <strong>Kozy</strong> — 9th arr.· Bright, airy, order the truffle scrambled eggs or brioche french toast<br>• <strong>Immersion</strong> — 11th arr.· Relaxed neighbourhood vibe, order the smoked salmon tartine or the avocado bowl<br>• <strong>Keopi</strong> — 9th arr.· Korean inspired, order the chicken & waffles or souffle pancakes<br>• <strong>Holy Belly</strong> — 10th arr.· Warm, lively, American-style, order the pancakes or the bacon and eggs</div>
+    <div class="card-footer">
+      <span class="tag choice">🌟 Serene's choice</span>
+      <span class="tag price">All brunch spots: roughly €20–45</span>
+    </div>
+  </div>
+
+  <div class="cat-label">Lunch &amp; casual</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🧺</div>
+      <div class="card-titles">
+        <div class="card-name">Seine picnic —  the Parisian way</div>
+        <div class="card-meta">Anywhere along the Left Bank</div>
+      </div>
+    </div>
+    <div class="card-desc">The best lunch in Paris costs about €15 with no reservation needed. I'd recommend picking up 2–3 cheeses from a fromagerie (eg. Fromagerie Laurent Dubois), grabbing a baguette from any bakery, getting a bottle of wine, and sitting on the riverbank steps near Pont Marie or Notre-Dame.</div>
+    <div class="card-footer">
+      <span class="tag price">~€15–20pp total</span>
+      <span class="tag gem">✦ the real Paris lunch</span>
+      <a class="map-link" href="https://maps.google.com/?q=Pont+Marie+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🌸</div>
+      <div class="card-titles">
+        <div class="card-name">Pink Mamma</div>
+        <div class="card-meta">8th · Casual Italian · Great atmosphere</div>
+      </div>
+    </div>
+    <div class="card-desc">Cosy trattoria with a Garden of Eden feel on 4 floors. The Italian food here is stylish and full-flavoured, and I'd highly recommend the truffle pasta. This is a great lunch choice when you want to feel like Paris made the day feel like a scene.</div>
+    <div class="card-footer">
+      <span class="tag price">Lunch ~€30–60</span>
+      <span class="tag gem">✦ atmosphere first</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🚆</div>
+      <div class="card-titles">
+        <div class="card-name">Le Train Bleu</div>
+        <div class="card-meta">12th · Elegant lunch near Gare de Lyon</div>
+      </div>
+    </div>
+    <div class="card-desc">Classic French dishes like foie gras & steak tartare in a lavish space with frescoes & chandeliers in the heart of Gare de Lyon. The Belle Époque grandeur inside is incredible. Starters range from €24-€35, main courses €35-€49.</div>
+    <div class="card-footer">
+      <span class="tag choice">🌟 Serene's choice</span>
+      <span class="tag price">Lunch à la carte ~€40+</span>
+      <a class="map-link" href="https://maps.google.com/?q=Le+Train+Bleu+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🐉</div>
+      <div class="card-titles">
+        <div class="card-name">La Taverne De ZHAO</div>
+        <div class="card-meta">19th · Contemporary Chinese · Serene's choice</div>
+      </div>
+    </div>
+    <div class="card-desc">This place has a playful and warm character— very social, very intentional with service, and really good biang biang noodles.</div>
+    <div class="card-footer">
+      <span class="tag choice">🌟 Serene's choice</span>
+      <span class="tag price">Lunch ~€35–55</span>
+      <a class="map-link" href="https://maps.google.com/?q=La+Taverne+de+Zhao+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">☕</div>
+      <div class="card-titles">
+        <div class="card-name">Les Deux Magots</div>
+        <div class="card-meta">6th · Literary café</div>
+      </div>
+    </div>
+    <div class="card-desc">For anyone who loves a good story behind a table. It became famous as one of Paris's iconic literary cafés, where writers like Sartre, Simone de Beauvoir, and Hemingway were regulars.</div>
+    <div class="card-footer">
+      <span class="tag gem">✦ literary legend since the 1900s</span>
+      <span class="tag info">Famous for Paris literary history</span>
+      <a class="map-link" href="https://maps.google.com/?q=Les+Deux+Magots+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🥩</div>
+      <div class="card-titles">
+        <div class="card-name">Relais de l’Entrecôte</div>
+        <div class="card-meta">Paris · Famous steak menu</div>
+      </div>
+    </div>
+    <div class="card-desc">Relais de l’Entrecôte is famous for its one-menu formula of steak-frites with their house sauce, at an affordable price.</div>
+    <div class="card-footer">
+      <span class="tag price">Steak-frites menu ~€25–30</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <span class="tag gem">✦ one-menu Paris classic</span>
+      <a class="map-link" href="https://maps.google.com/?q=Le+Relais+de+l%27Entrecote+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍷</div>
+      <div class="card-titles">
+        <div class="card-name">Secret Wine Door</div>
+        <div class="card-meta">Wine &amp; cheese tasting</div>
+      </div>
+    </div>
+    <div class="card-desc">Wine-and-cheese tasting is a must-do in Paris, and this is one of the best places to do it. Secret Wine Door in the 15th arr. is often praised for warm service, thoughtful pairings, and a relaxed atmosphere that keeps people coming back for the guided tasting sets.</div>
+    <div class="card-footer">
+      <span class="tag price">Tasting ~€25–40pp</span>
+      <a class="map-link" href="https://maps.google.com/?q=Secret+wine+door+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="cat-label">Dinner</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏺</div>
+      <div class="card-titles">
+        <div class="card-name">Les Antiquaires</div>
+        <div class="card-meta">1st · Classic French bistro · Near the Louvre</div>
+      </div>
+    </div>
+    <div class="card-desc">A beautiful old-school Parisian bistro right near the Louvre, with the kind of setting and service that feels like Paris in its best mood — white tablecloths, wood panelling, attentive staff, and proper French cooking done with real care. I'd go for the classic dishes: duck confit, sole meunière, or a good steak with sauce. It feels like the kind of place where you linger for two hours without noticing.</div>
+    <div class="card-footer">
+      <span class="tag price">Dinner ~€40–70pp</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <span class="tag info">Reserve ahead for evenings</span>
+      <a class="map-link" href="https://maps.google.com/?q=Les+Antiquaires+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🕯️</div>
+      <div class="card-titles">
+        <div class="card-name">Le Vieux Bistrot</div>
+        <div class="card-meta">4th · Classic French · Beside Notre-Dame</div>
+      </div>
+    </div>
+    <div class="card-desc">Charming, authentic, and genuinely rustic — this is a proper old Parisian bistro with wood-beamed ceilings and cosy tables. I'd go for the onion soup, confit de canard, or beef bourguignon. It's right next to the Panthéon and Grande Mosquée de Paris, which makes it a perfect dinner spot after a visit to these sites.</div>
+    <div class="card-footer">
+      <span class="tag price">Dinner ~€35–55pp</span>
+      <span class="tag choice">🌟 Serene's choice</span>
+      <a class="map-link" href="https://maps.google.com/?q=Le+Vieux+Bistrot+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🦪</div>
+      <div class="card-titles">
+        <div class="card-name">Oysters in Paris</div>
+        <div class="card-meta">A Parisian ritual</div>
+      </div>
+    </div>
+    <div class="card-desc">Eating oysters is one of Paris's great pleasures — it's expensive but definitely an experience. The most famous types are Fines de Claire (delicate, lightly briny, great for beginners), Spéciales de Claire (fatter and creamier, more flavour), and Belons (flat oysters from Brittany — stronger, mineral, an acquired taste). The classic way to enjoy them: a half-dozen on ice with a wedge of lemon, brown bread and butter, and a glass of cold Muscadet or Chablis. My favourite bars:<br>• <strong>Huîtrerie Régis</strong> — 6th arr., near Saint-Germain · order a dozen Spéciales with Muscadet<br>• <strong>Drevici Oyster Bar</strong> — 1st arr. · sleek and modern, excellent selection<br>• <strong>Poget &amp; De Witte</strong> — 17th arr. · respected fishmonger with an oyster bar, locals' favourite</div>
+    <div class="card-footer">
+      <span class="tag price">Half-dozen ~€16–18 · Glass of wine ~€8–10</span>
+      <span class="tag gem">✦ unmissable if you love oysters</span>
+    </div>
+  </div>
+
+  <div class="cat-label">Drinks &amp; late night</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍸</div>
+      <div class="card-titles">
+        <div class="card-name">Le Syndicat — cocktails</div>
+        <div class="card-meta">10th · From 6pm daily</div>
+      </div>
+    </div>
+    <div class="card-desc">The concept: only French spirits, nothing imported at all. The menu is written entirely in French slang, which adds to the fun. Dark, neighbourhood bar atmosphere - their "French 75 but better" and gin-based drinks are outstanding. It regularly features on the World's 50 Best Bars list.</div>
+    <div class="card-footer">
+      <span class="tag price">Cocktails €14–18</span>
+      <span class="tag gem">✦ world-class bar</span>
+      <a class="map-link" href="https://maps.google.com/?q=Le+Syndicat+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍸</div>
+      <div class="card-titles">
+        <div class="card-name">Experimental Cocktail Club</div>
+        <div class="card-meta">2nd · The original speakeasy-style Paris bar</div>
+      </div>
+    </div>
+    <div class="card-desc">A true Paris cocktail destination: creative mixology, candlelit low-light energy, and one of the city’s best-kept late-night feels.</div>
+    <div class="card-footer">
+      <span class="tag price">Cocktails €14–18</span>
+      <span class="tag gem">✦ iconic cocktail house</span>
+      <a class="map-link" href="https://maps.google.com/?q=Experimental+Cocktail+Club+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🔴</div>
+      <div class="card-titles">
+        <div class="card-name">Little Red Door</div>
+        <div class="card-meta">3rd · Artistic cocktails, playful setting</div>
+      </div>
+    </div>
+    <div class="card-desc">Strong theatrical vibe: inventive drinks, changing presentations, and an intimate room where the bar staff are genuinely performance artists. It’s excellent for a date-night mood.</div>
+    <div class="card-footer">
+      <span class="tag price">Cocktails €13–19</span>
+      <span class="tag info">Great for a stylish Paris night</span>
+      <a class="map-link" href="https://maps.google.com/?q=Little+Red+Door+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="panel" id="p-shop">
+
+  <div class="notice">
+    <div class="notice-title">Tax refund</div>
+    <div class="notice-body">Worth knowing if you're not an EU resident: I'd recommend asking for a "détaxe" form whenever you spend over €100.01 in a single store — it lets you claim 10-15% VAT refund at the airport. Keep all your receipts.</div>
+  </div>
+
+  <div class="cat-label">Neighbourhoods for shopping</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏘</div>
+      <div class="card-titles">
+        <div class="card-name">Le Marais — best overall</div>
+        <div class="card-meta">3rd &amp; 4th · All budgets · Open Sundays</div>
+      </div>
+    </div>
+    <div class="card-desc">Le Marais is Paris's premier shopping district: historic streets, trendy boutiques, and vintage finds packed together with strong Sunday appeal. Must-stops include concept and lifestyle favorites like Merci, The Room, and BHV Marais, plus fashion and indie staples like The Frankie Shop, Polène, Roseanna, and Koshka Mashka. Great vintage options include Free'p'star, Nuovo, Second Season, and Kilo Shop. For gifts and home details, check out Melodies Graphiques, La Maison du Savon de Marseille, Bring France Home, and Mariage Frères. Best streets are Rue Vieille du Temple, Rue des Francs-Bourgeois, Rue de Bretagne, and Rue Charlot.</div>
+    <div class="card-footer">
+      <span class="tag price">All budgets</span>
+      <span class="tag info">Open Sundays — rare in Paris</span>
+      <a class="map-link" href="https://maps.google.com/?q=Le+Marais+Paris+shopping"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🛍</div>
+      <div class="card-titles">
+        <div class="card-name">Saint-Germain-des-Prés</div>
+        <div class="card-meta">6th · Luxury, books, and design on the Left Bank</div>
+      </div>
+    </div>
+    <div class="card-desc">Saint-Germain-des-Prés is Paris's sophisticated Left Bank heart: intellectual history, upscale boutiques, and department-store sophistication. Unlike the independent buzz of Le Marais, this neighborhood is more elegant and refined. Must-stops include Le Bon Marché Rive Gauche, La Grande Épicerie de Paris, Citypharma, Officine Universelle Buly 1803, and Diptyque for beauty. For home and lifestyle, I'd add Marin Montagut, Deyrolle, and Alix D. Reynis; for fashion and concept finds, try ARTY DANDY, Heroines, Isabel Marant, and Sabbia Rosa. If you shop books and art, Assouline and Sennelier are essential, with galleries around Rue de Seine to wander through. For gifts and sweets, Debauve et Gallais and Mariage Frères are perfect. Best streets are Boulevard Saint-Germain, Rue de Rennes, Rue Jacob, and Rue Bonaparte — pause at Café de Flore or Les Deux Magots between stores.</div>
+    <div class="card-footer">
+      <span class="tag price">Mid-high range</span>
+      <a class="map-link" href="https://maps.google.com/?q=Saint+Germain+des+Pres+shopping"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="cat-label">Department stores &amp; concept stores</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏬</div>
+      <div class="card-titles">
+        <div class="card-name">Galeries Lafayette</div>
+        <div class="card-meta">9th · Mon–Sat 9:30am–8:30pm · Sun 11am–8pm</div>
+      </div>
+    </div>
+    <div class="card-desc">I'd recommend going here even if you don't plan to buy anything — the Art Nouveau building with its stained-glass dome from 1912 is genuinely worth seeing on its own. The free rooftop terrace is one of the best-kept secrets in Paris for an Eiffel Tower view; just take the escalators all the way up. I'd also spend time in the basement food hall, which is excellent for French products to take home: foie gras, wine, cheese.</div>
+    <div class="card-footer">
+      <span class="tag price">All budgets · Rooftop free</span>
+      <span class="tag gem">✦ free Eiffel Tower view</span>
+      <a class="map-link" href="https://maps.google.com/?q=Galeries+Lafayette+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🎨</div>
+      <div class="card-titles">
+        <div class="card-name">Merci</div>
+        <div class="card-meta">3rd · Mon–Sat 10am–7:30pm</div>
+      </div>
+    </div>
+    <div class="card-desc">I think this is the best concept store in Paris — three floors of carefully curated fashion, home goods, books, stationery, and art objects that feel genuinely editorial rather than corporate. I love that the selection rotates and always feels fresh. You may like the café in the basement, and there's a great second-hand section on the lower ground floor.</div>
+    <div class="card-footer">
+      <span class="tag price">Mid-range · Something at every price</span>
+      <a class="map-link" href="https://maps.google.com/?q=Merci+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">👗</div>
+      <div class="card-titles">
+        <div class="card-name">Contemporary clothing brands</div>
+        <div class="card-meta">Sézane · Sandro · Maje</div>
+      </div>
+    </div>
+    <div class="card-desc">If you want to bring back something that feels genuinely Parisian but contemporary, these three brands are where I'd start. Sézane (4th, Rue Saint-Fiacre) is my favourite — effortless French feminine style, very wearable, and a beautiful shop on Rue Saint-Fiacre. Sandro and Maje are both slightly more fashion-forward. All three are well-priced for the quality and feel distinctly Parisian without being loud about it.</div>
+    <div class="card-footer">
+      <span class="tag price">Mid-range · €50–200 per piece</span>
+      <a class="map-link" href="https://maps.google.com/?q=Sezane+Paris"><i class="ti ti-map-pin"></i> Map (Sézane)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🛒</div>
+      <div class="card-titles">
+        <div class="card-name">Monoprix</div>
+        <div class="card-meta">Daily essentials</div>
+      </div>
+    </div>
+    <div class="card-desc">This is my favourite store for daily essentials, from toiletries to clothing to groceries. They have a fantastic bakery section with fruit tarts- I love the strawberry tarts. It's absolutely reliable - I remember them being open even on Christmas Eve! Monoprix Home is also amazing for homewares.</div>
+    <div class="card-footer">
+      <span class="tag price">Useful for daily essentials</span>
+      <a class="map-link" href="https://maps.google.com/?q=Monoprix+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🧼</div>
+      <div class="card-titles">
+        <div class="card-name">Parisian soaps</div>
+        <div class="card-meta">La Savonnerie Bourbonnaise · SABON · La Maison du Savon de Marseille · Marius Fabre</div>
+      </div>
+    </div>
+    <div class="card-desc">SABON has amazing dead sea salt body scrubs (I love the patchouli lavender scents), La Maison du Savon de Marseille for a wide variety of scented bar soaps, and Marius Fabre for original 100% olive oil soaps.</div>
+    <div class="card-footer">
+      <span class="tag gem">✦ perfect souvenir category</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🏬</div>
+      <div class="card-titles">
+        <div class="card-name">Le Bon Marché</div>
+        <div class="card-meta">7th · Paris's oldest department store</div>
+      </div>
+    </div>
+    <div class="card-desc">If you want the real Paris department-store vibe, this one is it — high-end, beautifully curated, and very Parisian in pace and details. It's one of the best for cosmetics, gourmet food counters, and beautifully designed household goods.</div>
+    <div class="card-footer">
+      <span class="tag price">Upscale · Premium selection</span>
+      <a class="map-link" href="https://maps.google.com/?q=Le+Bon+Marche+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🛒</div>
+      <div class="card-titles">
+        <div class="card-name">Les Halles</div>
+        <div class="card-meta">1st · Central food and department shopping</div>
+      </div>
+    </div>
+    <div class="card-desc">A great one-stop shopping zone for Paris: covered shopping center plus a super-accessible market atmosphere nearby.</div>
+    <div class="card-footer">
+      <span class="tag price">Central · Easy transport</span>
+      <a class="map-link" href="https://maps.google.com/?q=Les+Halles+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="cat-label">Markets</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🗿</div>
+      <div class="card-titles">
+        <div class="card-name">Marché aux Puces de Saint-Ouen</div>
+        <div class="card-meta">Just north of Paris · Sat–Mon · Take metro 4 to Porte de Clignancourt</div>
+      </div>
+    </div>
+    <div class="card-desc">Unmissable if you have any interest in antiques or vintage — the world's largest antique market, over 2,000 dealers across 14 separate markets. Bargaining is expected and perfectly normal — don't be shy. I'd budget at least a full morning and come hungry; there are good food stalls on site.</div>
+    <div class="card-footer">
+      <span class="tag price">Free entry</span>
+      <span class="tag time">Full morning</span>
+      <a class="map-link" href="https://maps.google.com/?q=Marche+aux+Puces+Saint+Ouen+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">📚</div>
+      <div class="card-titles">
+        <div class="card-name">Shakespeare and Company</div>
+        <div class="card-meta">5th · Daily 10am–10pm · Iconic English bookshop</div>
+      </div>
+    </div>
+    <div class="card-desc">The legendary English-language bookshop on the Seine, directly across from Notre-Dame, founded in 1951. Books are stacked floor to ceiling, there are secret reading nooks, and a resident cat.</div>
+    <div class="card-footer">
+      <span class="tag price">Books at normal prices</span>
+      <span class="tag gem">✦ iconic, worth the visit</span>
+      <a class="map-link" href="https://maps.google.com/?q=Shakespeare+and+Company+Paris"><i class="ti ti-map-pin"></i> Map</a>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="panel" id="p-tips">
+
+  <div class="cat-label">Getting around</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🚇</div>
+      <div class="card-titles">
+        <div class="card-name">Metro &amp; transport</div>
+        <div class="card-meta">16 lines · Runs until ~1:15am (2am Fri–Sat)</div>
+      </div>
+    </div>
+    <div class="card-desc">The metro is the fastest way to get around — 16 lines, running until about 1:15am on weekdays and 2am on Fridays and Saturdays. A single metro t+ ticket costs €2.55. Buses work on t+ tickets too — €2.05 per journey, valid for 90 minutes including transfers between bus and tram lines. For stays longer than a week I'd pick up a Navigo Easy card (€2 for the card itself) and loading it with a carnet of 10 tickets at a discounted rate — much more convenient than buying singles each time. You can also do this digitally via the Bonjour RATP or Île-de-France Mobilités apps. The weekly Navigo Découverte (€32.40) is good value — unlimited metro, bus, tram, and RER across all zones including Versailles and both airports. Note that the weekly pass is fixed Mon-Sun, so you cannot get it for Wed-Tue for example. If you only need a single day, a day pass is €12.30, though note it excludes airport zones. For getting back late, the Noctilien night buses run 12:35am–5:45am on all major routes.</div>
+    <div class="card-footer">
+      <span class="tag price">Metro single €2.55 · Bus single €2.05 · Weekly Navigo €32.40 · Day pass €12.30</span>
+      <span class="tag gem">✦ Navigo Easy card recommended — load via app</span>
+      <span class="tag info">Noctilien night buses: 12:35am–5:45am</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🚲</div>
+      <div class="card-titles">
+        <div class="card-name">Vélib' bikes &amp; scooters</div>
+        <div class="card-meta">City-wide · 1,400+ stations</div>
+      </div>
+    </div>
+    <div class="card-desc">Paris has one of the world's best city bike systems. Vélib' has electric and regular bikes at stations every 300 metres across the city. A day pass is €5 for unlimited 30-minute trips (€1 per extra 30 minutes beyond that). I'd particularly recommend it for getting between neighbourhoods along the Seine or canal paths — it's a  lovely way to see the city. Download the Vélib' app to unlock bikes. If you prefer scooters, Lime, Bolt, and Dott are all widely available for short hops.</div>
+    <div class="card-footer">
+      <span class="tag price">Day pass €5 · e-bike day pass €10</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="cat-label">Money &amp; payments</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">💳</div>
+      <div class="card-titles">
+        <div class="card-name">Cards vs cash</div>
+        <div class="card-meta">Mostly card-friendly, but carry some cash</div>
+      </div>
+    </div>
+    <div class="card-desc">Paris is generally very card-friendly — restaurants, shops, and most markets will take cards without any fuss. That said, I'd recommend always carrying €20–40 cash as a backup, because certain market stalls, older brasseries — are cash only or have a minimum spend. If you need cash, withdraw from bank ATMs (Crédit Agricole or BNP Paribas) rather than the independent ones in tourist areas, which tend to offer worse rates.</div>
+    <div class="card-footer">
+      <span class="tag warn">Some places cash only</span>
+      <span class="tag info">Keep €20–40 on you</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="cat-label">Culture &amp; etiquette</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🗣</div>
+      <div class="card-titles">
+        <div class="card-name">Language — a small effort goes a long way</div>
+        <div class="card-meta">French people genuinely appreciate the attempt</div>
+      </div>
+    </div>
+    <div class="card-desc">I think this is genuinely the single most important piece of advice before visiting France: always open with "Bonjour" (or "Bonsoir" after 6pm) before saying anything else. Walking straight up to someone and speaking English is considered rude in Paris, and it's the source of so much unnecessary friction for visitors. Even a broken "Bonjour" (Hello), "S'il vous plaît" (please), "Merci" (thank you) is enough — and it makes a huge difference.</div>
+    <div class="card-footer">
+      <span class="tag info">Always start with Bonjour</span>
+      <a class="map-link" href="https://blog.duolingo.com/french-phrases-for-travel/" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link"></i> Duolingo travel phrases</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-emoji">🍽</div>
+      <div class="card-titles">
+        <div class="card-name">Dining culture</div>
+        <div class="card-meta">Things that confuse non-French visitors</div>
+      </div>
+    </div>
+    <div class="card-desc">Lunch is 12–2:30pm and dinner 7:30–10:30pm — kitchens close outside these windows, so don't wait to eat at 3pm or 6pm. I'd recommend not asking for the bill until you're completely ready; French waiters won't bring it unsolicited, because rushing you is considered rude. Bread is always free and refillable. Service is included in the price (15%), so tipping €2–5 on a good meal is appreciated but not expected. If you want free water, ask for "une carafe d'eau" — if you just say "water", you'll get charged for a bottle.</div>
+    <div class="card-footer">
+      <span class="tag info">Kitchens close 2:30pm–7:30pm</span>
+      <span class="tag price">Ask for "une carafe d'eau" — free tap water</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="cat-label">Quick numbers</div>
+
+  <div class="grid-2">
+    <div class="mini"><div class="mini-label">Espresso</div><div class="mini-val">€2–3</div><div class="mini-sub">Cheaper at the bar</div></div>
+    <div class="mini"><div class="mini-label">Baguette</div><div class="mini-val">€1–1.30</div><div class="mini-sub">Fixed by law</div></div>
+    <div class="mini"><div class="mini-label">Pharmacies</div><div class="mini-val">Green cross</div><div class="mini-sub">Open late, very helpful</div></div>
+    <div class="mini"><div class="mini-label">Emergency</div><div class="mini-val">112</div><div class="mini-sub">EU universal number</div></div>
+  </div>
+
+</div>
+
+<script>
+function go(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('p-' + id).classList.add('on');
+  el.classList.add('on');
+}
+</script>
+</div><!-- /.page -->
+</body>
+</html>
